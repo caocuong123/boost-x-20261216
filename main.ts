@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const here: string = dirname(fileURLToPath(import.meta.url));
 const sourcePath: string = join(here, "POSTS.json");
-const outputDir: string = resolve(process.argv[2] ?? join(here, "out"));
+const outputDir: string = resolve(process.argv[2] ?? process.env.MAKEFUN_OUTPUT_DIR ?? join(here, "out"));
 
 function fail(message: string): never {
   console.error(`error: ${message}`);
